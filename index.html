@@ -141,6 +141,29 @@
     text-transform:uppercase;letter-spacing:.5px;}
   footer{text-align:center;color:#565656;font-size:12px;padding:26px 16px 12px;
     font-family:var(--head);letter-spacing:2px;text-transform:uppercase;}
+
+  /* ---------- CLIP CAROUSEL ---------- */
+  .card.multi .embed{touch-action:pan-y pinch-zoom;}
+  .clipnav{display:flex;align-items:center;justify-content:space-between;gap:8px;
+    padding:6px 10px;background:var(--panel);border-top:1px solid var(--line);
+    touch-action:pan-y;user-select:none;-webkit-user-select:none;}
+  .clipnav button{appearance:none;border:0;color:#fff;font-family:var(--body);cursor:pointer;}
+  .clipnav .cliparrow{width:44px;height:40px;flex:0 0 44px;background:var(--panel-2);
+    border:1px solid var(--line);border-radius:2px;font-size:27px;line-height:1;
+    display:flex;align-items:center;justify-content:center;padding:0 0 3px;}
+  .clipnav .cliparrow:hover{border-color:var(--red);background:#262626;}
+  .clipnav button:focus-visible{outline:2px solid var(--red);outline-offset:2px;}
+  .clipstatus{display:flex;align-items:center;justify-content:center;gap:10px;flex:1;min-width:0;}
+  .clipcount{font-family:var(--head);font-size:15px;letter-spacing:1px;white-space:nowrap;color:#e6e6e6;}
+  .clipdots{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;}
+  .clipnav .clipdot{width:14px;height:28px;padding:0;background:transparent;
+    display:flex;align-items:center;justify-content:center;}
+  .clipdot:before{content:"";width:6px;height:6px;border-radius:50%;background:#555;}
+  .clipnav .clipdot.active:before{background:var(--red);width:8px;height:8px;}
+  @media(max-width:400px){
+    .grid{grid-template-columns:minmax(0,1fr);}
+    .clipnav .clipdot{width:11px;}
+  }
 </style>
 </head>
 <body>
@@ -169,7 +192,7 @@
     <h1>Christmas Cook <span class="r">Challenge</span></h1>
     <p>The winner takes home $500, picked on the best slice, best reveal and best Christmas spirit. Watch every submission below, then vote for your favorite.</p>
     <div class="rules">
-      <span class="chip">🎄 <b>11</b> CONTENDERS</span>
+      <span class="chip">🎄 <b>12</b> CONTENDERS</span>
       <span class="chip">🔪 BEST <b>SLICE</b> · BEST <b>REVEAL</b> · BEST <b>CHRISTMAS SPIRIT</b></span>
       <span class="chip">🚫 NO VOTING FOR <b>YOURSELF</b></span>
       <span class="chip">🏆 PICK THE <b>WINNER</b></span>
@@ -214,14 +237,15 @@
     {handle:"@meat_fusion", reel:"https://www.instagram.com/reel/DhVoX2NO4jq/", value:"@meat_fusion link: https://www.instagram.com/reel/DhVoX2NO4jq/"},
     {handle:"@kooking_with_karl", reel:"https://www.instagram.com/reel/DhRH6paPQC-/", value:"@kooking_with_karl link: https://www.instagram.com/reel/DhRH6paPQC-/"},
     {handle:"@wolffmanbbq", reel:"https://www.instagram.com/reel/DhZgC18CvVk/", value:"@wolffmanbbq link: https://www.instagram.com/reel/DhZgC18CvVk/"},
-    {handle:"@bertonebackyardbbq", reel:"https://www.instagram.com/reel/DhasHKPRPT2/", value:"@bertonebackyardbbq link: https://www.instagram.com/reel/DhasHKPRPT2/"},
-    {handle:"@bigstusmoked", reel:"https://www.instagram.com/reel/DgpS_ssgt3k/", value:"@bigstusmoked link: https://www.instagram.com/reel/DgpS_ssgt3k/"},
-    {handle:"@oklahoma_smokeshow", reel:"https://www.instagram.com/reel/DherQxcBCIb/", value:"@oklahoma_smokeshow link: https://www.instagram.com/reel/DherQxcBCIb/", hosted: true, src: "chuck-jestice.mp4" },
+    {handle:"@bertonebackyardbbq", reel:"https://www.instagram.com/reel/DhasHKPRPT2/", value:"@bertonebackyardbbq link: https://www.instagram.com/reel/DhasHKPRPT2/", extraVideos:["damian-bertone-1.mp4", "damian-bertone-2.mp4", "damian-bertone-3.mp4", "damian-bertone-4.mp4", "damian-bertone-5.mp4", "damian-bertone-6.mp4"]},
+    {handle:"@bigstusmoked", reel:"https://www.instagram.com/reel/DgpS_ssgt3k/", value:"@bigstusmoked link: https://www.instagram.com/reel/DgpS_ssgt3k/", extraVideos:["big-stu-1.mp4"]},
+    {handle:"@oklahoma_smokeshow", reel:"https://www.instagram.com/reel/DherQxcBCIb/", value:"@oklahoma_smokeshow link: https://www.instagram.com/reel/DherQxcBCIb/", hosted: true, src: "chuck-jestice.mp4", extraVideos:["chuck-jestice-1.mp4", "chuck-jestice-2.mp4", "chuck-jestice-3.mp4", "chuck-jestice-4.mp4", "chuck-jestice-5.mp4", "chuck-jestice-6.mp4", "chuck-jestice-7.mp4", "chuck-jestice-8.mp4", "chuck-jestice-9.mp4"]},
     {handle:"@bigkillerbbq", hosted:true, src:"alex-kilgour.mp4", reel:"https://www.instagram.com/bigkillerbbq/", value:"@bigkillerbbq link: video submitted directly"},
-    {handle:"@kcfireandslice", hosted:true, src:"ryan-b.mp4", reel:"https://www.instagram.com/kcfireandslice/", value:"@kcfireandslice link: video submitted directly"},
+    {handle:"@kcfireandslice", hosted:true, src:"ryan-b.mp4", reel:"https://www.instagram.com/kcfireandslice/", value:"@kcfireandslice link: video submitted directly", extraVideos:["ryan-b-1.mp4"]},
     {handle:"@coopers_bbq", hosted:true, src:"joe-cooper.mp4", reel:"https://www.instagram.com/coopers_bbq/", value:"@coopers_bbq link: video submitted directly"},
     {handle:"@grillingwithchris", hosted:true, src:"christian-sorondo.mp4?v=2", reel:"https://www.instagram.com/grillingwithchris/", value:"@grillingwithchris link: video submitted directly"},
-    {handle:"@showpow.bbq", hosted:true, src:"alex-singleton.mp4", reel:"https://www.instagram.com/showpow.bbq/", value:"@showpow.bbq link: video submitted directly"}
+    {handle:"@showpow.bbq", hosted:true, src:"alex-singleton.mp4", reel:"https://www.instagram.com/showpow.bbq/", value:"@showpow.bbq link: video submitted directly"},
+    {handle:"Ryan Johnston", hosted:true, src:"ryan-johnston-3.mp4", reel:"", value:"Ryan Johnston link: video submitted directly", extraVideos:["ryan-johnston-4.mp4","ryan-johnston-5.mp4","ryan-johnston-6.mp4"]}
   ];
 
   var picked = null;
@@ -246,9 +270,120 @@
       '</div>' +
       '<div class="cardfoot">' +
         '<div class="who"><span class="dot"></span><span class="handle">'+c.handle+'</span>' +
-          '<a class="openig" href="'+c.reel+'" target="_blank" rel="noopener">Open ↗</a></div>' +
+          (c.reel ? '<a class="openig" href="'+c.reel+'" target="_blank" rel="noopener">Open ↗</a>' : '')+'</div>' +
         '<button class="pickbtn" data-i="'+i+'">Pick this entry</button>' +
       '</div>';
+    if(c.extraVideos && c.extraVideos.length){
+      card.classList.add("multi");
+      var embed=card.querySelector(".embed");
+      var initialMedia=embed.innerHTML;
+      var total=c.extraVideos.length+1;
+      var current=0;
+      var nav=document.createElement("div");
+      nav.className="clipnav";
+      nav.setAttribute("role","group");
+      nav.setAttribute("aria-label","Clips from "+c.handle);
+      nav.innerHTML='<button type="button" class="cliparrow clipprev" aria-label="Previous clip">‹</button>'+
+        '<div class="clipstatus"><span class="clipcount" aria-live="polite">1 / '+total+'</span><div class="clipdots"></div></div>'+
+        '<button type="button" class="cliparrow clipnext" aria-label="Next clip">›</button>';
+      var dots=nav.querySelector(".clipdots");
+      for(var j=0;j<total;j++){
+        (function(index){
+          var dot=document.createElement("button");
+          dot.type="button";
+          dot.className="clipdot"+(index===0?" active":"");
+          dot.setAttribute("aria-label","Show clip "+(index+1)+" of "+total);
+          dot.setAttribute("aria-pressed",index===0?"true":"false");
+          dot.addEventListener("click",function(){showClip(index);});
+          dots.appendChild(dot);
+        })(j);
+      }
+      function showClip(index){
+        index=(index+total)%total;
+        if(index===current) return;
+        embed.querySelectorAll("video").forEach(function(v){
+          v.pause();
+          v.removeAttribute("src");
+          v.load();
+        });
+        current=index;
+        if(current===0){
+          embed.innerHTML=initialMedia;
+        }else{
+          embed.innerHTML='<video src="'+c.extraVideos[current-1]+'" controls playsinline webkit-playsinline preload="metadata" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;"></video>';
+        }
+        nav.querySelector(".clipcount").textContent=(current+1)+" / "+total;
+        nav.querySelectorAll(".clipdot").forEach(function(dot,k){
+          dot.classList.toggle("active",k===current);
+          dot.setAttribute("aria-pressed",k===current?"true":"false");
+        });
+      }
+      nav.querySelector(".clipprev").addEventListener("click",function(){showClip(current-1);});
+      nav.querySelector(".clipnext").addEventListener("click",function(){showClip(current+1);});
+      nav.addEventListener("keydown",function(e){
+        if(e.key==="ArrowLeft"||e.key==="ArrowRight"){
+          e.preventDefault();
+          showClip(current+(e.key==="ArrowRight"?1:-1));
+        }
+      });
+
+      function addSwipe(el){
+        var start=null;
+        var swiped=false;
+        el.addEventListener("touchstart",function(e){
+          swiped=false;
+          start=null;
+          if(e.touches.length!==1) return;
+          var t=e.touches[0];
+          if(e.target.tagName==="VIDEO"){
+            var r=e.target.getBoundingClientRect();
+            if(t.clientY>r.bottom-65) return; // leave native video controls alone
+          }
+          start={x:t.clientX,y:t.clientY};
+        },{passive:true});
+        el.addEventListener("touchend",function(e){
+          if(!start) return;
+          var t=e.changedTouches[0];
+          var dx=t.clientX-start.x, dy=t.clientY-start.y;
+          start=null;
+          if(Math.abs(dx)>45 && Math.abs(dx)>Math.abs(dy)*1.4){
+            swiped=true;
+            showClip(current+(dx<0?1:-1));
+          }
+        },{passive:true});
+        el.addEventListener("touchcancel",function(){start=null;},{passive:true});
+        el.addEventListener("click",function(e){
+          if(swiped){e.preventDefault();e.stopPropagation();swiped=false;}
+        },true);
+
+        // Mouse dragging across the clip.
+        var mouse=null;
+        el.addEventListener("pointerdown",function(e){
+          swiped=false;
+          mouse=null;
+          if(e.pointerType!=="mouse"||e.button!==0||e.target.closest("button")) return;
+          if(e.target.tagName==="VIDEO"){
+            var r=e.target.getBoundingClientRect();
+            if(e.clientY>r.bottom-65) return;
+          }
+          mouse={x:e.clientX,y:e.clientY};
+        });
+        el.addEventListener("pointerup",function(e){
+          if(!mouse) return;
+          var dx=e.clientX-mouse.x,dy=e.clientY-mouse.y;
+          mouse=null;
+          if(Math.abs(dx)>60 && Math.abs(dx)>Math.abs(dy)*1.4){
+            swiped=true;
+            showClip(current+(dx<0?1:-1));
+          }
+        });
+        el.addEventListener("pointerleave",function(){mouse=null;});
+        el.addEventListener("dragstart",function(e){e.preventDefault();});
+      }
+      addSwipe(embed);
+      addSwipe(nav);
+      embed.after(nav);
+    }
     grid.appendChild(card);
   });
 
